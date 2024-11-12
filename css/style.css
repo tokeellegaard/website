@@ -1,0 +1,266 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@font-face {
+  font-family: "bubbly";
+  src: url(../fonte/webfontkit-20241106-083731/superbubble-rpaj3-webfont.woff2) format("woff2"), url(../fonte/webfontkit-20241106-083731/superbubble-rpaj3-webfont.woff) format(woff);
+}
+
+nav {
+  background-color: rgb(135, 135, 135);
+  font-family: bubbly;
+  font-size: 2rem;
+  height: 70px;
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: rgb(237, 30, 37);
+  -webkit-text-stroke: 2px;
+  -webkit-text-stroke-color: black;
+  padding-right: 10px;
+}
+
+.ikon {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+
+.ikon img {
+  width: 50px;
+  vertical-align: middle;
+}
+
+body {
+  background-color: rgb(217, 217, 217);
+}
+main {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+@media (min-width: 800px) {
+  .grid_1-1-1-1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .grid_figurer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 2fr 1fr 2fr;
+    gap: 10px;
+  }
+
+  .grid_4-1 {
+    display: grid;
+    grid-template-columns: 5fr 2fr;
+    gap: 10px;
+  }
+
+  .h3gode {
+    grid-row: 1;
+    grid-column: 1/5;
+  }
+
+  .h3darlige {
+    grid-row: 3;
+    grid-column: 1/5;
+  }
+}
+
+h1 {
+  text-align: center;
+  font-family: bubbly;
+  font-size: 5rem;
+  color: rgb(237, 30, 37);
+  -webkit-text-stroke: 3px;
+  -webkit-text-stroke-color: black;
+}
+
+h2 {
+  font-family: Permanent Marker;
+  font-size: 3rem;
+  color: rgb(237, 181, 0);
+  margin: 20px;
+}
+
+h3 {
+  font-family: Permanent Marker;
+  font-size: 1.5rem;
+  color: rgb(237, 181, 0);
+}
+
+/* Spilsiden */
+#screen {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#game_background {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(../assets/baggrund.svg);
+  background-size: cover;
+  pointer-events: none;
+}
+
+#game_foreground {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(../assets/forgrund.svg);
+  background-size: cover;
+  pointer-events: none;
+}
+
+#kniv_container {
+  width: 9%;
+  aspect-ratio: 335/80;
+  position: absolute;
+  left: 46%;
+}
+
+#kniv_sprite {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/kniv.svg);
+  background-size: cover;
+}
+
+#pensel_container {
+  width: 9%;
+  aspect-ratio: 280/55;
+  position: absolute;
+  left: 34%;
+}
+
+.pos1 {
+  top: 26%;
+}
+
+.pos2 {
+  top: 42%;
+}
+
+.pos3 {
+  top: 58%;
+}
+
+.pos4 {
+  top: 75%;
+}
+
+#pensel_sprite {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/pensel.svg);
+  background-size: cover;
+}
+
+.flyv {
+  animation-name: flyv_kf;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.frys {
+  animation-play-state: paused;
+}
+
+@keyframes flyv_kf {
+  0% {
+    transform: translateX(-750%);
+  }
+
+  100% {
+    transform: translateX(950%);
+  }
+}
+
+.forsvind_gode {
+  animation-name: gode_kf;
+  animation-duration: 2s;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes gode_kf {
+  0% {
+  }
+
+  100% {
+    transform: translateY(2000%) rotate(360deg);
+  }
+}
+
+.forsvind_darlige {
+  animation-name: darlige_kf;
+  animation-duration: 2s;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes darlige_kf {
+  0% {
+  }
+
+  100% {
+    transform: translateY(2000%) rotate(-360deg);
+  }
+}
+
+#score_board {
+  position: absolute;
+  text-align: center;
+  font-family: bubbly;
+  font-size: 1.5vw;
+  color: rgb(241, 208, 120);
+  -webkit-text-stroke: 2px;
+  -webkit-text-stroke-color: black;
+  top: 9.3%;
+  right: 6%;
+}
+#life_board {
+  position: absolute;
+  text-align: center;
+  font-family: bubbly;
+  font-size: 2vw;
+  color: rgb(244, 137, 139);
+  -webkit-text-stroke: 2px;
+  -webkit-text-stroke-color: black;
+  top: 8.6%;
+  right: 27%;
+}

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #427ec1;
+      }
+
+      .cls-2 {
+        fill: #003;
+      }
+
+      .cls-3 {
+        fill: #231f20;
+      }
+
+      .cls-4 {
+        fill: #b0e2fa;
+      }
+
+      .cls-5 {
+        fill: #cfecf4;
+      }
+
+      .cls-6 {
+        opacity: .5;
+      }
+
+      .cls-7 {
+        fill: #417ec1;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1" data-name="Layer 1">
+    <image class="cls-6" width="612" height="475" transform="translate(344.62) scale(2.28)" xlink:href="../../../../../../Downloads/istockphoto-665476724-612x612.jpg"/>
+  </g>
+  <g id="Layer_2" data-name="Layer 2">
+    <g>
+      <polygon class="cls-7" points="0 169.83 344.62 169.83 1920 168.71 1920 189.75 0 189.75 0 169.83"/>
+      <path class="cls-3" d="M1920.5,190.25H-.5v-20.93h345.12l1575.88-1.12v22.05ZM.5,189.25h1919v-20.05l-1574.88,1.12H.5v18.93Z"/>
+    </g>
+    <g>
+      <polygon class="cls-7" points="0 358.76 344.62 358.76 1920 357.64 1920 378.69 0 378.69 0 358.76"/>
+      <path class="cls-3" d="M1920.5,379.19H-.5v-20.93h345.12l1575.88-1.12v22.05ZM.5,378.19h1919v-20.05l-1574.88,1.12H.5v18.93Z"/>
+    </g>
+    <g>
+      <polygon class="cls-7" points="0 547.7 344.62 547.7 1920 546.58 1920 567.63 0 567.63 0 547.7"/>
+      <path class="cls-3" d="M1920.5,568.13H-.5v-20.93h345.12l1575.88-1.12v22.05ZM.5,567.13h1919v-20.05l-1574.88,1.12H.5v18.93Z"/>
+    </g>
+    <g>
+      <polygon class="cls-7" points="0 719.88 344.62 719.88 1920 718.76 1920 739.8 0 739.8 0 719.88"/>
+      <path class="cls-3" d="M1920.5,740.3H-.5v-20.93h345.12l1575.88-1.12v22.05ZM.5,739.3h1919v-20.05l-1574.88,1.12H.5v18.93Z"/>
+    </g>
+    <g>
+      <polygon class="cls-1" points="0 911.45 344.62 911.45 1920 910.33 1920 931.38 0 931.38 0 911.45"/>
+      <path class="cls-3" d="M1920.5,931.88H-.5v-20.93h345.12l1575.88-1.12v22.05ZM.5,930.88h1919v-20.05l-1574.88,1.12H.5v18.93Z"/>
+    </g>
+    <g>
+      <polyline class="cls-4" points="0 931.38 0 959.06 1920 961.33 1920 931.38"/>
+      <polygon class="cls-3" points="1920.5 961.83 1920 961.83 -.5 959.56 -.5 931.38 .5 931.38 .5 958.56 1919.5 960.83 1919.5 931.38 1920.5 931.38 1920.5 961.83"/>
+    </g>
+    <g>
+      <polygon class="cls-5" points="0 1080 0 959.06 1920 961.33 1920 1080 0 1080"/>
+      <path class="cls-3" d="M1920.5,1080.5H-.5v-121.94H0l1920.5,2.27v119.67ZM.5,1079.5h1919v-117.67L.5,959.56v119.94Z"/>
+    </g>
+    <polygon class="cls-2" points="0 0 0 169.83 1920 168.71 1920 0 0 0"/>
+    <polygon class="cls-2" points="0 189.75 0 358.76 1920 357.64 1920 189.75 0 189.75"/>
+    <polygon class="cls-2" points="0 378.69 0 547.7 1920 546.58 1920 378.69 0 378.69"/>
+    <polygon class="cls-2" points="0 719.88 0 567.63 1920 567.63 1920 718.76 0 719.88"/>
+    <polygon class="cls-2" points="0 739.8 0 911.45 1920 910.33 1920 739.8 0 739.8"/>
+  </g>
+</svg>

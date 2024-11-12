@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Radley:ital@0;1&display=swap" rel="stylesheet" />
+    <title>Spil</title>
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <div class="ikon">
+          <a href="index.html"><img src="assets/ikon.svg" alt="" /></a>
+        </div>
+        <div>
+          <a href="spil.html">Spil</a>
+          <a href="grafik.html">Grafik</a>
+          <a href="assets.html">Assets</a>
+          <a href="teknik.html">Teknik</a>
+        </div>
+      </nav>
+    </header>
+    <div id="screen">
+      <div id="game">
+        <div id="game_background"></div>
+        <div id="game_elements">
+          <div id="kniv_container">
+            <div id="kniv_sprite"></div>
+          </div>
+          <div id="pensel_container">
+            <div id="pensel_sprite"></div>
+          </div>
+        </div>
+        <div id="game_foreground"></div>
+        <div id="game_ui">
+          <div id="score_board"></div>
+          <div id="life_board"></div>
+          <div id="time_board"></div>
+        </div>
+      </div>
+      <div id="start"></div>
+      <div id="game_over"></div>
+      <div id="level_complete"></div>
+    </div>
+    <script src="js/spil.js"></script>
+  </body>
+</html>
