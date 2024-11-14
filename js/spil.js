@@ -1,6 +1,8 @@
 window.addEventListener("load", sidenVises);
 let point;
 let liv;
+const godtElement = document.querySelector("#kniv_container");
+const darligtElement = document.querySelector("#pensel_container");
 function sidenVises() {
   console.log("sidenVises");
   //Skjul andre skærme
@@ -17,65 +19,73 @@ function startSpil() {
   //random position og delay gode
   //random position og delay dårlige
   point = 0;
+  console.log(point + " point som du har i linje 20");
   liv = 3;
+  console.log(liv + " liv som du har i linje 24");
   document.querySelector("#score_board").innerHTML = point;
   document.querySelector("#life_board").innerHTML = liv;
-  document.querySelector("#kniv_container").classList.add("flyv");
-  document.querySelector("#pensel_container").classList.add("flyv");
-  document.querySelector("#kniv_container").classList.add("pos1");
-  document.querySelector("#pensel_container").classList.add("pos2");
-  document.querySelector("#kniv_container").addEventListener("mousedown", clickGod);
-  document.querySelector("#pensel_container").addEventListener("mousedown", clickDarlig);
-  document.querySelector("#kniv_container").addEventListener("animationiteration", godReset);
-  document.querySelector("#pensel_container").addEventListener("animationiteration", darligReset);
+  godtElement.classList.add("flyv");
+  darligtElement.classList.add("flyv");
+  godtElement.classList.add("pos" + Math.floor(Math.random() * 4));
+  darligtElement.classList.add("pos" + Math.floor(Math.random() * 4));
+  darligtElement.classList.add("delay" + Math.floor(Math.random() * 3));
+  godtElement.classList.add("delay" + Math.floor(Math.random() * 3));
+  godtElement.addEventListener("mousedown", clickGod);
+  darligtElement.addEventListener("mousedown", clickDarlig);
+  godtElement.addEventListener("animationiteration", godReset);
+  darligtElement.addEventListener("animationiteration", darligReset);
   //lyt efter om timeranimationen er færdig
 }
 
 function clickGod() {
   console.log("clickGod");
-  document.querySelector("#kniv_container").classList.add("frys");
-  //få et point
+  godtElement.classList.add("frys");
+  point++;
+  document.querySelector("#score_board").textContent = point;
+  godtElement.removeEventListener("mousedown", clickGod);
   //skriv point ud
   //afspil lyd ja tak
   document.querySelector("#kniv_sprite").classList.add("forsvind_gode");
   //lyt efter god_forsvind animationen er færdig
-  document.querySelector("#kniv_container").addEventListener("animationend", godReset);
+  godtElement.addEventListener("animationend", godReset);
 }
 
 function godReset() {
   console.log("godReset");
-  document.querySelector("#kniv_container").classList = "";
+  godtElement.classList = "";
   document.querySelector("#kniv_sprite").classList = "";
-  document.querySelector("#kniv_container").removeEventListener("mousedown", clickGod);
-  document.querySelector("#kniv_container").offsetLeft;
-  document.querySelector("#kniv_container").classList.add("flyv");
-  document.querySelector("#kniv_container").classList.add("pos1");
-  document.querySelector("#kniv_container").addEventListener("mousedown", clickGod);
+  godtElement.removeEventListener("mousedown", clickGod);
+  godtElement.offsetLeft;
+  godtElement.classList.add("flyv");
+  godtElement.classList.add("pos" + Math.floor(Math.random() * 4));
+  godtElement.classList.add("delay" + Math.floor(Math.random() * 3));
+  godtElement.addEventListener("mousedown", clickGod);
   //vis element igen
   //ny random position
 }
 
 function clickDarlig() {
   console.log("clickDarlig");
-  //mist et liv
-  //Vis antal liv
+  liv--;
+  document.querySelector("#life_board").textContent = liv;
+  darligtElement.removeEventListener("mousedown", clickDarlig);
   //Afspil umuligt lyd
   document.querySelector("#pensel_sprite").classList.add("forsvind_darlige");
-  //lyt efter darlig_forsvind-animation færdig
   //check efter om der er liv tilbage
-  document.querySelector("#pensel_container").classList.add("frys");
-  document.querySelector("#pensel_container").addEventListener("animationend", darligReset);
+  darligtElement.classList.add("frys");
+  darligtElement.addEventListener("animationend", darligReset);
 }
 
 function darligReset() {
   console.log("darligReset");
-  document.querySelector("#pensel_container").classList = "";
+  darligtElement.classList = "";
   document.querySelector("#pensel_sprite").classList = "";
-  document.querySelector("#pensel_container").removeEventListener("mousedown", clickDarlig);
-  document.querySelector("#pensel_container").offsetLeft;
-  document.querySelector("#pensel_container").classList.add("flyv");
-  document.querySelector("#pensel_container").classList.add("pos2");
-  document.querySelector("#pensel_container").addEventListener("mousedown", clickDarlig);
+  darligtElement.removeEventListener("mousedown", clickDarlig);
+  darligtElement.offsetLeft;
+  darligtElement.classList.add("flyv");
+  darligtElement.classList.add("pos" + Math.floor(Math.random() * 4));
+  darligtElement.classList.add("delay" + Math.floor(Math.random() * 3));
+  darligtElement.addEventListener("mousedown", clickDarlig);
   //Vis element igen
   //Ny random position
 }
@@ -101,3 +111,5 @@ function levelComplete() {
   //gør prov_igen klikbar
   //vis hvor mange point du fik
 }
+
+Math.floor(Math.random() * 3);

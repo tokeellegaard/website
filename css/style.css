@@ -163,20 +163,32 @@ h3 {
   left: 34%;
 }
 
-.pos1 {
+.pos0 {
   top: 26%;
 }
 
-.pos2 {
+.pos1 {
   top: 42%;
 }
 
-.pos3 {
+.pos2 {
   top: 58%;
 }
 
-.pos4 {
+.pos3 {
   top: 75%;
+}
+
+.delay0 {
+  animation-delay: 1s;
+}
+
+.delay1 {
+  animation-delay: 1.5s;
+}
+
+.delay2 {
+  animation-delay: 2s;
 }
 
 #pensel_sprite {
