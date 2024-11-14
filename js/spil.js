@@ -1,6 +1,9 @@
 window.addEventListener("load", sidenVises);
 let point;
 let liv;
+function randomNummer(maksimum) {
+  return Math.floor(Math.random() * maksimum);
+}
 const godtElement = document.querySelector("#kniv_container");
 const darligtElement = document.querySelector("#pensel_container");
 function sidenVises() {
@@ -8,6 +11,7 @@ function sidenVises() {
   //Skjul andre skærme
   //Vis startskærm
   //gør start_knap klikbar
+
   startSpil();
 }
 
@@ -15,7 +19,8 @@ function startSpil() {
   console.log("startSpil");
   //skjul andre skærme
   //start baggrundsmusik
-  //start timer animation
+  document.querySelector("#minut_viser").classList.add("minut_animation");
+  document.querySelector("#time_viser").classList.add("time_animation");
   //random position og delay gode
   //random position og delay dårlige
   point = 0;
@@ -26,15 +31,15 @@ function startSpil() {
   document.querySelector("#life_board").innerHTML = liv;
   godtElement.classList.add("flyv");
   darligtElement.classList.add("flyv");
-  godtElement.classList.add("pos" + Math.floor(Math.random() * 4));
-  darligtElement.classList.add("pos" + Math.floor(Math.random() * 4));
-  darligtElement.classList.add("delay" + Math.floor(Math.random() * 3));
-  godtElement.classList.add("delay" + Math.floor(Math.random() * 3));
+  godtElement.classList.add("pos" + randomNummer(4));
+  darligtElement.classList.add("pos" + randomNummer(4));
+  darligtElement.classList.add("delay" + randomNummer(3));
+  godtElement.classList.add("delay" + randomNummer(3));
   godtElement.addEventListener("mousedown", clickGod);
   darligtElement.addEventListener("mousedown", clickDarlig);
   godtElement.addEventListener("animationiteration", godReset);
   darligtElement.addEventListener("animationiteration", darligReset);
-  //lyt efter om timeranimationen er færdig
+  document.querySelector("#minut_viser").addEventListener("animationend", stopSpillet);
 }
 
 function clickGod() {
@@ -57,8 +62,8 @@ function godReset() {
   godtElement.removeEventListener("mousedown", clickGod);
   godtElement.offsetLeft;
   godtElement.classList.add("flyv");
-  godtElement.classList.add("pos" + Math.floor(Math.random() * 4));
-  godtElement.classList.add("delay" + Math.floor(Math.random() * 3));
+  godtElement.classList.add("pos" + randomNummer(4));
+  godtElement.classList.add("delay" + randomNummer(3));
   godtElement.addEventListener("mousedown", clickGod);
   //vis element igen
   //ny random position
@@ -83,8 +88,8 @@ function darligReset() {
   darligtElement.removeEventListener("mousedown", clickDarlig);
   darligtElement.offsetLeft;
   darligtElement.classList.add("flyv");
-  darligtElement.classList.add("pos" + Math.floor(Math.random() * 4));
-  darligtElement.classList.add("delay" + Math.floor(Math.random() * 3));
+  darligtElement.classList.add("pos" + randomNummer(4));
+  darligtElement.classList.add("delay" + randomNummer(3));
   darligtElement.addEventListener("mousedown", clickDarlig);
   //Vis element igen
   //Ny random position
