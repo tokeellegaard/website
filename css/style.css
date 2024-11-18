@@ -142,29 +142,114 @@ h3 {
   pointer-events: none;
 }
 
-#kniv_container {
+#god_container1 {
   width: 9%;
   aspect-ratio: 335/80;
   position: absolute;
   left: 46%;
 }
 
-#kniv_sprite {
+#god_sprite1 {
   width: 100%;
   height: 100%;
   background-image: url(../assets/kniv.svg);
   background-size: cover;
 }
+#god_container2 {
+  width: 10%;
+  aspect-ratio: 245/45;
+  position: absolute;
+  left: 46%;
+}
 
-#pensel_container {
+#god_sprite2 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/skruetraekker.svg);
+  background-size: cover;
+}
+#god_container3 {
+  width: 9%;
+  aspect-ratio: 350/110;
+  position: absolute;
+  left: 46%;
+}
+
+#god_sprite3 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/sav.svg);
+  background-size: cover;
+}
+#god_container4 {
+  width: 7%;
+  aspect-ratio: 310/170;
+  position: absolute;
+  left: 46%;
+}
+
+#god_sprite4 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/okse.svg);
+  background-size: cover;
+}
+
+#bad_container1 {
   width: 9%;
   aspect-ratio: 280/55;
   position: absolute;
   left: 34%;
 }
 
+#bad_sprite1 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/pensel.svg);
+  background-size: cover;
+}
+#bad_container2 {
+  width: 6%;
+  aspect-ratio: 290/215;
+  position: absolute;
+  left: 34%;
+}
+
+#bad_sprite2 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/malerrulle.svg);
+  background-size: cover;
+}
+#bad_container3 {
+  width: 6%;
+  aspect-ratio: 255/180;
+  position: absolute;
+  left: 34%;
+}
+
+#bad_sprite3 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/garn.svg);
+  background-size: cover;
+}
+#bad_container4 {
+  width: 8%;
+  aspect-ratio: 345/160;
+  position: absolute;
+  left: 34%;
+}
+
+#bad_sprite4 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/briller.svg);
+  background-size: cover;
+}
+
 .pos0 {
-  top: 26%;
+  top: 24%;
 }
 
 .pos1 {
@@ -184,18 +269,11 @@ h3 {
 }
 
 .delay1 {
-  animation-delay: 1.5s;
-}
-
-.delay2 {
   animation-delay: 2s;
 }
 
-#pensel_sprite {
-  width: 100%;
-  height: 100%;
-  background-image: url(../assets/pensel.svg);
-  background-size: cover;
+.delay2 {
+  animation-delay: 3s;
 }
 
 .flyv {
