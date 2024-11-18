@@ -43,40 +43,40 @@ function startSpil() {
 }
 
 function clickGod() {
-  console.log("clickGod");
-  godtElement.classList.add("frys");
+  console.log("clickGod", this);
+  this.classList.add("frys");
   point++;
   document.querySelector("#score_board").textContent = point;
-  godtElement.removeEventListener("mousedown", clickGod);
+  this.removeEventListener("mousedown", clickGod);
   //skriv point ud
   //afspil lyd ja tak
-  godtElement.firstElementChild.classList.add("forsvind_gode");
+  this.firstElementChild.classList.add("forsvind_gode");
   //lyt efter god_forsvind animationen er færdig
-  godtElement.addEventListener("animationend", godReset);
+  this.addEventListener("animationend", godReset);
 }
 
 function godReset() {
   console.log("godReset");
-  godtElement.classList = "";
-  godtElement.firstElementChild.classList = "";
-  godtElement.removeEventListener("mousedown", clickGod);
-  godtElement.offsetLeft;
-  godtElement.classList.add("flyv");
-  godtElement.classList.add("pos" + randomNummer(4));
-  godtElement.classList.add("delay" + randomNummer(3));
-  godtElement.addEventListener("mousedown", clickGod);
+  this.classList = "";
+  this.firstElementChild.classList = "";
+  this.removeEventListener("mousedown", clickGod);
+  this.offsetLeft;
+  this.classList.add("flyv");
+  this.classList.add("pos" + randomNummer(4));
+  this.classList.add("delay" + randomNummer(3));
+  this.addEventListener("mousedown", clickGod);
   //vis element igen
   //ny random position
 }
 
 function clickDarlig() {
-  console.log("clickDarlig");
-  darligtElement.removeEventListener("mousedown", clickDarlig);
+  console.log("clickDarlig", this);
+  this.removeEventListener("mousedown", clickDarlig);
   //Afspil umuligt lyd
-  darligtElement.firstElementChild.classList.add("forsvind_darlige");
+  this.firstElementChild.classList.add("forsvind_darlige");
   //check efter om der er liv tilbage
-  darligtElement.classList.add("frys");
-  darligtElement.addEventListener("animationend", darligReset);
+  this.classList.add("frys");
+  this.addEventListener("animationend", darligReset);
   liv--;
   document.querySelector("#life_board").textContent = liv;
   if (liv <= 0) {
@@ -86,14 +86,14 @@ function clickDarlig() {
 
 function darligReset() {
   console.log("darligReset");
-  darligtElement.classList = "";
-  darligtElement.firstElementChild.classList = "";
-  darligtElement.removeEventListener("mousedown", clickDarlig);
-  darligtElement.offsetLeft;
-  darligtElement.classList.add("flyv");
-  darligtElement.classList.add("pos" + randomNummer(4));
-  darligtElement.classList.add("delay" + randomNummer(3));
-  darligtElement.addEventListener("mousedown", clickDarlig);
+  this.classList = "";
+  this.firstElementChild.classList = "";
+  this.removeEventListener("mousedown", clickDarlig);
+  this.offsetLeft;
+  this.classList.add("flyv");
+  this.classList.add("pos" + randomNummer(4));
+  this.classList.add("delay" + randomNummer(3));
+  this.addEventListener("mousedown", clickDarlig);
   //Vis element igen
   //Ny random position
 }
