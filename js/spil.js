@@ -6,12 +6,12 @@ function randomNummer(maksimum) {
 }
 const godtElement = document.querySelector("#kniv_container");
 const darligtElement = document.querySelector("#pensel_container");
+
 function sidenVises() {
-  console.log("sidenVises");
+  console.log("sidenVises test");
   //Skjul andre skærme
   //Vis startskærm
   //gør start_knap klikbar
-
   startSpil();
 }
 
@@ -50,7 +50,7 @@ function clickGod() {
   godtElement.removeEventListener("mousedown", clickGod);
   //skriv point ud
   //afspil lyd ja tak
-  document.querySelector("#kniv_sprite").classList.add("forsvind_gode");
+  godtElement.firstElementChild.classList.add("forsvind_gode");
   //lyt efter god_forsvind animationen er færdig
   godtElement.addEventListener("animationend", godReset);
 }
@@ -58,7 +58,7 @@ function clickGod() {
 function godReset() {
   console.log("godReset");
   godtElement.classList = "";
-  document.querySelector("#kniv_sprite").classList = "";
+  godtElement.firstElementChild.classList = "";
   godtElement.removeEventListener("mousedown", clickGod);
   godtElement.offsetLeft;
   godtElement.classList.add("flyv");
@@ -71,20 +71,23 @@ function godReset() {
 
 function clickDarlig() {
   console.log("clickDarlig");
-  liv--;
-  document.querySelector("#life_board").textContent = liv;
   darligtElement.removeEventListener("mousedown", clickDarlig);
   //Afspil umuligt lyd
-  document.querySelector("#pensel_sprite").classList.add("forsvind_darlige");
+  darligtElement.firstElementChild.classList.add("forsvind_darlige");
   //check efter om der er liv tilbage
   darligtElement.classList.add("frys");
   darligtElement.addEventListener("animationend", darligReset);
+  liv--;
+  document.querySelector("#life_board").textContent = liv;
+  if (liv <= 0) {
+    stopSpillet();
+  }
 }
 
 function darligReset() {
   console.log("darligReset");
   darligtElement.classList = "";
-  document.querySelector("#pensel_sprite").classList = "";
+  darligtElement.firstElementChild.classList = "";
   darligtElement.removeEventListener("mousedown", clickDarlig);
   darligtElement.offsetLeft;
   darligtElement.classList.add("flyv");
@@ -97,6 +100,30 @@ function darligReset() {
 
 function stopSpillet() {
   console.log("stopSpillet");
+  document.querySelector("#minut_viser").classList.remove("minut_animation");
+  document.querySelector("#time_viser").classList.remove("time_animation");
+  document.querySelector("#minut_viser").removeEventListener("animationend", stopSpillet);
+  godtElement.classList = "";
+  godtElement.firstElementChild.classList = "";
+  darligtElement.classList = "";
+  darligtElement.firstElementChild.classList = "";
+  godtElement.removeEventListener("mousedown", clickGod);
+  darligtElement.removeEventListener("mousedown", clickDarlig);
+  godtElement.removeEventListener("animationiteration", godReset);
+  darligtElement.removeEventListener("animationiteration", darligReset);
+  godtElement.removeEventListener("animationend", godReset);
+  darligtElement.removeEventListener("animationend", darligReset);
+
+  if (liv <= 0) {
+    console.log("du har tabt");
+    gameOver();
+  } else if (point >= 10) {
+    console.log("Vundet");
+    levelComplete();
+  } else {
+    console.log("tabt");
+    gameOver();
+  }
   //fjern alle animationer
   //Fjern alle eventListerner-ere
   //check om jeg har mere end 10 point
@@ -116,5 +143,3 @@ function levelComplete() {
   //gør prov_igen klikbar
   //vis hvor mange point du fik
 }
-
-Math.floor(Math.random() * 3);
