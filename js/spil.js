@@ -14,17 +14,28 @@ const darligtElement3 = document.querySelector("#bad_container3");
 const darligtElement4 = document.querySelector("#bad_container4");
 
 function sidenVises() {
-  console.log("sidenVises test");
+  console.log("sidenVises");
   //Skjul andre skærme
   //Vis startskærm
   //gør start_knap klikbar
-  startSpil();
+  //hide andre skærme
+  //hide game over
+  document.querySelector("#startknap").addEventListener("click", startSpil);
+  document.querySelector("#level_complete").classList.add("hide");
+  document.querySelector("#game_over").classList.add("hide");
 }
 
 function startSpil() {
   console.log("startSpil");
-  //skjul andre skærme
-  //start baggrundsmusik
+  document.querySelector("#start").classList.add("hide");
+  document.querySelector("#level_complete").classList.add("hide");
+  document.querySelector("#game_over").classList.add("hide");
+  document.querySelector("#vogn").currentTime = 2;
+  document.querySelector("#vogn").play();
+  document.querySelector("#vogn").volume = 0.3;
+  document.querySelector("#supermarked").currentTime = 0;
+  document.querySelector("#supermarked").play();
+  document.querySelector("#supermarked").volume = 0.3;
   document.querySelector("#minut_viser").classList.add("minut_animation");
   document.querySelector("#time_viser").classList.add("time_animation");
   //random position og delay gode
@@ -86,6 +97,9 @@ function clickGod() {
   this.removeEventListener("mousedown", clickGod);
   //skriv point ud
   //afspil lyd ja tak
+  document.querySelector("#jatak").currentTime = 0;
+  document.querySelector("#jatak").play();
+  document.querySelector("#jatak").volume = 1;
   this.firstElementChild.classList.add("forsvind_gode");
   //lyt efter god_forsvind animationen er færdig
   this.addEventListener("animationend", godReset);
@@ -108,7 +122,9 @@ function godReset() {
 function clickDarlig() {
   console.log("clickDarlig", this);
   this.removeEventListener("mousedown", clickDarlig);
-  //Afspil umuligt lyd
+  document.querySelector("#umuligt").currentTime = 0;
+  document.querySelector("#umuligt").play();
+  document.querySelector("#umuligt").volume = 1;
   this.firstElementChild.classList.add("forsvind_darlige");
   //check efter om der er liv tilbage
   this.classList.add("frys");
@@ -121,8 +137,9 @@ function clickDarlig() {
 }
 
 function darligReset() {
-  console.log("darligReset");
+  console.log("darligReset", this);
   this.classList = "";
+
   this.firstElementChild.classList = "";
   this.removeEventListener("mousedown", clickDarlig);
   this.offsetLeft;
@@ -190,14 +207,14 @@ function stopSpillet() {
     console.log("tabt");
     gameOver();
   }
-  //fjern alle animationer
-  //Fjern alle eventListerner-ere
-  //check om jeg har mere end 10 point
-  //check om jeg har liv tilbage
 }
 
 function gameOver() {
   console.log("gameOver");
+  document.querySelector("#game_over").classList.remove("hide");
+  document.querySelector("#tabtpoint").textContent = point;
+  document.querySelector("#vogn").pause();
+  document.querySelector("#provigen").addEventListener("click", startSpil);
   //vis tabt skærm
   //gør prov_igen klikbar
   //vis hvor mange point man fik
@@ -205,6 +222,10 @@ function gameOver() {
 
 function levelComplete() {
   console.log("levelComplete");
+  document.querySelector("#level_complete").classList.remove("hide");
+  document.querySelector("#vundetpoint").textContent = point;
+  document.querySelector("#vogn").pause();
+  document.querySelector("#provigen").addEventListener("click", startSpil);
   //vis vundet skærm
   //gør prov_igen klikbar
   //vis hvor mange point du fik
