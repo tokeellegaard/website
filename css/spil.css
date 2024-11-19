@@ -1,0 +1,510 @@
+/* Spilsiden */
+#screen {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#game_background {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(../assets/baggrund.svg);
+  background-size: cover;
+  pointer-events: none;
+}
+
+#game_foreground {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(../assets/forgrund.svg);
+  background-size: cover;
+  pointer-events: none;
+}
+
+#god_container1 {
+  width: 9%;
+  aspect-ratio: 335/80;
+  position: absolute;
+  left: 46%;
+}
+
+#god_sprite1 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/kniv.svg);
+  background-size: cover;
+}
+#god_container2 {
+  width: 10%;
+  aspect-ratio: 245/45;
+  position: absolute;
+  left: 46%;
+}
+
+#god_sprite2 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/skruetraekker.svg);
+  background-size: cover;
+}
+#god_container3 {
+  width: 9%;
+  aspect-ratio: 350/110;
+  position: absolute;
+  left: 46%;
+}
+
+#god_sprite3 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/sav.svg);
+  background-size: cover;
+}
+#god_container4 {
+  width: 7%;
+  aspect-ratio: 310/170;
+  position: absolute;
+  left: 46%;
+}
+
+#god_sprite4 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/okse.svg);
+  background-size: cover;
+}
+
+#bad_container1 {
+  width: 9%;
+  aspect-ratio: 280/55;
+  position: absolute;
+  left: 34%;
+}
+
+#bad_sprite1 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/pensel.svg);
+  background-size: cover;
+}
+#bad_container2 {
+  width: 6%;
+  aspect-ratio: 290/215;
+  position: absolute;
+  left: 34%;
+}
+
+#bad_sprite2 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/malerrulle.svg);
+  background-size: cover;
+}
+#bad_container3 {
+  width: 6%;
+  aspect-ratio: 255/180;
+  position: absolute;
+  left: 34%;
+}
+
+#bad_sprite3 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/garn.svg);
+  background-size: cover;
+}
+#bad_container4 {
+  width: 8%;
+  aspect-ratio: 345/160;
+  position: absolute;
+  left: 34%;
+}
+
+#bad_sprite4 {
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/briller.svg);
+  background-size: cover;
+}
+
+.pos0 {
+  top: 24%;
+}
+
+.pos1 {
+  top: 42%;
+}
+
+.pos2 {
+  top: 58%;
+}
+
+.pos3 {
+  top: 75%;
+}
+
+.delay0 {
+  animation-delay: 1s;
+}
+
+.delay1 {
+  animation-delay: 2s;
+}
+
+.delay2 {
+  animation-delay: 3s;
+}
+
+.flyv {
+  animation-name: flyv_kf;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.frys {
+  animation-play-state: paused;
+}
+
+@keyframes flyv_kf {
+  0% {
+    transform: translateX(-750%);
+  }
+
+  100% {
+    transform: translateX(950%);
+  }
+}
+
+.forsvind_gode {
+  animation-name: gode_kf;
+  animation-duration: 2s;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes gode_kf {
+  0% {
+  }
+
+  100% {
+    transform: translateY(2000%) rotate(360deg);
+  }
+}
+
+.forsvind_darlige {
+  animation-name: darlige_kf;
+  animation-duration: 2s;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes darlige_kf {
+  0% {
+  }
+
+  100% {
+    transform: translateY(2000%) rotate(-360deg);
+  }
+}
+
+#score_board {
+  position: absolute;
+  text-align: center;
+  font-family: bubbly;
+  font-size: 1.5vw;
+  color: rgb(241, 208, 120);
+  -webkit-text-stroke: 2px;
+  -webkit-text-stroke-color: black;
+  top: 9.3%;
+  right: 6%;
+}
+#life_board {
+  position: absolute;
+  text-align: center;
+  font-family: bubbly;
+  font-size: 2vw;
+  color: rgb(244, 137, 139);
+  -webkit-text-stroke: 2px;
+  -webkit-text-stroke-color: black;
+  top: 8.6%;
+  right: 27%;
+}
+
+#minut_viser,
+#time_viser {
+  position: absolute;
+  top: 5.5%;
+  left: 56.1%;
+  width: 0.2%;
+  height: 5%;
+  border-radius: 50%;
+  transform-origin: bottom center;
+  background-color: black;
+}
+
+#time_viser {
+  top: 7.5%;
+  height: 3%;
+  background-color: red;
+}
+
+.minut_animation {
+  animation-name: min_kf;
+  animation-duration: 30s;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+
+@keyframes min_kf {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.time_animation {
+  animation-name: time_kf;
+  animation-duration: 30s;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+
+@keyframes time_kf {
+  to {
+    transform: rotate(30deg);
+    background-color: red;
+  }
+}
+
+#game_over {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(../assets/tabt.svg);
+  background-size: cover;
+}
+#level_complete {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(../assets/vundet.svg);
+  background-size: cover;
+}
+#start {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(../assets/startskaerm.svg);
+  background-size: cover;
+}
+
+.hide {
+  display: none;
+}
+
+#startknap {
+  width: 16%;
+  top: 65%;
+  left: 50%;
+  position: absolute;
+  background-image: url(../assets/startknap.svg);
+  background-repeat: no-repeat;
+  aspect-ratio: 310/110;
+}
+
+#provigen {
+  width: 20%;
+  top: 65%;
+  left: 48%;
+  position: absolute;
+  background-image: url(../assets/provigen.svg);
+  aspect-ratio: 440/110;
+}
+#provigen2 {
+  width: 20%;
+  top: 65%;
+  left: 48%;
+  position: absolute;
+  background-image: url(../assets/provigen.svg);
+  aspect-ratio: 440/110;
+}
+
+#tabtpoint {
+  position: absolute;
+  font-family: bubbly;
+  font-size: 2.1vw;
+  color: rgb(0, 0, 0);
+  top: 38.9%;
+  right: 32.5%;
+}
+
+#vundetpoint {
+  position: absolute;
+  font-family: bubbly;
+  font-size: 2vw;
+  color: rgb(0, 0, 0);
+  top: 34.3%;
+  right: 24.9%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@font-face {
+  font-family: "bubbly";
+  src: url(../fonte/webfontkit-20241106-083731/superbubble-rpaj3-webfont.woff2) format("woff2"), url(../fonte/webfontkit-20241106-083731/superbubble-rpaj3-webfont.woff) format(woff);
+}
+
+nav {
+  background-color: rgb(135, 135, 135);
+  font-family: bubbly;
+  font-size: 2rem;
+  height: 70px;
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: rgb(237, 30, 37);
+  -webkit-text-stroke: 2px;
+  -webkit-text-stroke-color: black;
+  padding-right: 10px;
+}
+
+.ikon {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+
+.ikon img {
+  width: 50px;
+  vertical-align: middle;
+}
+
+body {
+  background-color: rgb(217, 217, 217);
+}
+main {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+@media (min-width: 800px) {
+  .grid_1-1-1-1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .grid_figurer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 2fr 1fr 2fr;
+    gap: 10px;
+  }
+
+  .grid_4-1 {
+    display: grid;
+    grid-template-columns: 5fr 2fr;
+    gap: 10px;
+  }
+
+  .h3gode {
+    grid-row: 1;
+    grid-column: 1/5;
+  }
+
+  .h3darlige {
+    grid-row: 3;
+    grid-column: 1/5;
+  }
+}
+
+h1 {
+  text-align: center;
+  font-family: bubbly;
+  font-size: 5rem;
+  color: rgb(237, 30, 37);
+  -webkit-text-stroke: 3px;
+  -webkit-text-stroke-color: black;
+}
+
+h2 {
+  font-family: Permanent Marker;
+  font-size: 3rem;
+  color: rgb(196, 150, 0);
+  margin: 20px;
+}
+
+h3 {
+  font-family: Permanent Marker;
+  font-size: 1.5rem;
+  color: rgb(196, 150, 0);
+}
+
+.grid_1-1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.grid_1-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10%;
+  margin-top: 5%;
+  margin-bottom: 5%;
+}
+
+.provspil {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-content: center;
+}
+
+.provspil a {
+  background-color: rgb(135, 135, 135);
+  font-family: bubbly;
+  text-decoration: none;
+  color: rgb(237, 30, 37);
+  -webkit-text-stroke: 2px;
+  -webkit-text-stroke-color: black;
+  font-size: 2vw;
+  padding: 3%;
+  border: solid black 2px;
+  justify-self: center;
+}
