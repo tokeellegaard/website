@@ -95,14 +95,14 @@ h1 {
 h2 {
   font-family: Permanent Marker;
   font-size: 3rem;
-  color: rgb(237, 181, 0);
+  color: rgb(196, 150, 0);
   margin: 20px;
 }
 
 h3 {
   font-family: Permanent Marker;
   font-size: 1.5rem;
-  color: rgb(237, 181, 0);
+  color: rgb(196, 150, 0);
 }
 
 /* Spilsiden */
@@ -450,6 +450,14 @@ h3 {
   background-image: url(../assets/provigen.svg);
   aspect-ratio: 440/110;
 }
+#provigen2 {
+  width: 20%;
+  top: 65%;
+  left: 48%;
+  position: absolute;
+  background-image: url(../assets/provigen.svg);
+  aspect-ratio: 440/110;
+}
 
 #tabtpoint {
   position: absolute;
@@ -467,4 +475,36 @@ h3 {
   color: rgb(0, 0, 0);
   top: 34.3%;
   right: 24.9%;
+}
+
+.grid_1-1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.grid_1-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10%;
+  margin-top: 5%;
+  margin-bottom: 5%;
+}
+
+.provspil {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-content: center;
+}
+
+.provspil a {
+  background-color: rgb(135, 135, 135);
+  font-family: bubbly;
+  text-decoration: none;
+  color: rgb(237, 30, 37);
+  -webkit-text-stroke: 2px;
+  -webkit-text-stroke-color: black;
+  font-size: 2vw;
+  padding: 3%;
+  border: solid black 2px;
+  justify-self: center;
 }

@@ -225,7 +225,7 @@ function levelComplete() {
   document.querySelector("#level_complete").classList.remove("hide");
   document.querySelector("#vundetpoint").textContent = point;
   document.querySelector("#vogn").pause();
-  document.querySelector("#provigen").addEventListener("click", startSpil);
+  document.querySelector("#provigen2").addEventListener("click", startSpil);
   //vis vundet skærm
   //gør prov_igen klikbar
   //vis hvor mange point du fik
